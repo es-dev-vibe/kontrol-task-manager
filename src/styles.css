@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", "Segoe UI", system-ui, sans-serif;
+
+  --color-canvas: #f3f6fb;
+  --color-surface: #ffffff;
+  --color-ink: #26344a;
+  --color-muted: #5c6e86;
+  --color-line: #e3eaf3;
+
+  --color-navy: #17243b;
+  --color-navy-hover: #24344f;
+  --color-navy-line: #314462;
+  --color-on-navy: #f4f7fc;
+  --color-navy-muted: #c5d0e0;
+
+  --color-primary: #2864e8;
+  --color-primary-soft: #e8effd;
+  --color-on-primary: #ffffff;
+
+  --color-teal: #12b8a6;
+  --color-violet: #8064e8;
+  --color-orange: #f09a38;
+  --color-coral: #e45b68;
+  --color-calm: #4e6484;
+
+  --color-done: #0c6e64;
+  --color-done-soft: #e5f8f6;
+  --color-soon: #8f5a12;
+  --color-soon-soft: #fff5e8;
+  --color-late: #be3a4a;
+  --color-late-soft: #fdecee;
+  --color-violet-ink: #5a42c0;
+  --color-violet-soft: #f1edfc;
+  --color-calm-soft: #eef2f7;
+
+  --color-chart-violet: #8b7cff;
+  --color-chart-blue: #3b82f6;
+  --color-chart-amber: #f5b942;
+  --color-chart-teal: #2dd4bf;
+  --color-chart-slate: #94a8c8;
+  --color-chart-rose: #fb7185;
+
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+
+  --shadow-card: 0 0 0 1px rgba(23, 36, 59, 0.05), 0 1px 2px rgba(23, 36, 59, 0.04),
+    0 12px 32px rgba(23, 36, 59, 0.06);
+  --shadow-pop: 0 0 0 1px rgba(23, 36, 59, 0.08), 0 24px 64px rgba(23, 36, 59, 0.22);
+  --shadow-primary: 0 1px 2px rgba(40, 100, 232, 0.28), 0 8px 18px rgba(40, 100, 232, 0.2);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-primary) 22%, white);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .meter-track {
+    height: 0.5rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--color-canvas);
+  }
+
+  .meter-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-teal));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
